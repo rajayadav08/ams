@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div style="width: 60%; margin: 0 auto; padding: 30px; background-color: #f9f9f9; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+    <h2 style="text-align: center; margin-bottom: 20px; color: #333;">Register</h2>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      
+      <table style="width: 100%; border-spacing: 20px;">
+        <tr>
+          <td><label for="id_username" style="font-weight: bold;">Username</label></td>
+          <td>{{ form.username }}
+            {% if form.username.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.username.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_first_name" style="font-weight: bold;">First Name</label></td>
+          <td>{{ form.first_name }}
+            {% if form.first_name.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.first_name.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_last_name" style="font-weight: bold;">Last Name</label></td>
+          <td>{{ form.last_name }}
+            {% if form.last_name.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.last_name.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_email" style="font-weight: bold;">Email</label></td>
+          <td>{{ form.email }}
+            {% if form.email.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.email.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_password1" style="font-weight: bold;">Password</label></td>
+          <td>{{ form.password1 }}
+            {% if form.password1.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.password1.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_password2" style="font-weight: bold;">Confirm Password</label></td>
+          <td>{{ form.password2 }}
+            {% if form.password2.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.password2.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_role" style="font-weight: bold;">Role</label></td>
+          <td>{{ form.role }}
+            {% if form.role.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.role.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr id="program_field" style="display: none;">
+          <td><label for="id_program" style="font-weight: bold;">Program</label></td>
+          <td>{{ form.program }}
+            {% if form.program.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.program.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_phone" style="font-weight: bold;">Phone</label></td>
+          <td>{{ form.phone }}
+            {% if form.phone.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.phone.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_address" style="font-weight: bold;">Address</label></td>
+          <td>{{ form.address }}
+            {% if form.address.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.address.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td><label for="id_profile_picture" style="font-weight: bold;">Profile Picture</label></td>
+          <td>{{ form.profile_picture }}
+            {% if form.profile_picture.errors %}
+              <div class="alert alert-danger" role="alert">
+                {% for error in form.profile_picture.errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+      </table>
+
+      <div style="text-align: center;">
+        <button type="submit" class="btn btn-primary">Register</button>
+      </div>
+    </form>
+  </div>
+  <script>
+    // JavaScript to show program field when role is selected as 'Student'
+    document.addEventListener('DOMContentLoaded', function() {
+      const roleField = document.getElementById('id_role');
+      const programField = document.getElementById('program_field');
+
+      // Check if 'Student' role is selected initially
+      if (roleField.value === 'student') {
+        programField.style.display = 'table-row';
+      }
+
+      // Show program field when role is changed to 'Student'
+      roleField.addEventListener('change', function() {
+        if (roleField.value === 'student') {
+          programField.style.display = 'table-row';
+        } else {
+          programField.style.display = 'none';
+        }
+      });
+    });
+  </script>
+{% endblock %}

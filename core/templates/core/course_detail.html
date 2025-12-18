@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ course.name }}</h2>
+    <p><strong>Course Code:</strong> {{ course.code }}</p>
+    <p><strong>Description:</strong> {{ course.description }}</p>
+    <p><strong>Credits:</strong> {{ course.credits }}</p>
+    <p><strong>Instructor:</strong> {{ course.faculty.get_full_name }}</p>
+
+    <hr>
+
+    {% if is_enrolled %}
+        <h3>Assessments</h3>
+        {% if assessments %}
+            <ul class="list-group">
+                {% for assessment in assessments %}
+                    <li class="list-group-item">
+                        <a href="{% url 'assessment_detail' assessment.id %}">{{ assessment.title }}</a> 
+                        - <strong>Max Marks:</strong> {{ assessment.max_marks }}
+                        - <strong>Date:</strong> {{ assessment.date }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No assessments available for this course.</p>
+        {% endif %}
+    {% else %}
+        <p class="text-danger">You are not enrolled in this course.</p>
+    {% endif %}
+
+    <hr>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

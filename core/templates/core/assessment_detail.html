@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Assessment Details{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">Assessment Details</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">{{ assessment.title }}</h4>
+            <p><strong>Max Marks:</strong> {{ assessment.max_marks }}</p>
+            <p><strong>Obtained Marks:</strong> 
+                {% if assessment.obtained_marks is not None %}
+                    {{ assessment.obtained_marks }}
+                {% else %}
+                    <span class="text-muted">Not graded yet</span>
+                {% endif %}
+            </p>
+            <p><strong>Weight:</strong> {{ assessment.weight }}%</p>
+            <p><strong>Date:</strong> {{ assessment.date }}</p>
+
+            {% if assessment.enrollment and assessment.enrollment.course %}
+                <p><strong>Course:</strong> 
+                    <a href="{% url 'course_detail' assessment.enrollment.course.id %}">
+                        {{ assessment.enrollment.course.name }}
+                    </a>
+                </p>
+            {% else %}
+                <p class="text-danger"><strong>Course:</strong> Not Assigned</p>
+            {% endif %}
+
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

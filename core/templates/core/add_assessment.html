@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Add assessment</h2>
+    
+    <form method="post" class="mt-4">
+        {% csrf_token %}
+        
+        <div class="form-group mb-3">
+            <label for="id_enrollment">Enrollment:</label>
+            {{ form.enrollment }}
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="id_title">Title:</label>
+            {{ form.title }}
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="id_max_marks">Max marks:</label>
+            {{ form.max_marks }}
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="id_obtained_marks">Obtained marks:</label>
+            {{ form.obtained_marks }}
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="id_date">Date:</label>
+            {{ form.date }}
+            <small class="text-muted">Note: You are 5.5 hours ahead of server time.</small>
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="id_weight">Weight:</label>
+            {{ form.weight }}
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+{% block content %} 
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card p-4 shadow-lg" style="width: 400px;">
+        <h2 class="mb-4 text-center">Enroll in a Course</h2>
+        
+        {% if messages %}
+            <div class="text-center">
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }} text-center" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="course" class="form-label">Select Course</label>
+                <select class="form-select" id="course" name="course" required>
+                    {% for course in courses %}
+                        <option value="{{ course.id }}">{{ course.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="semester" class="form-label">Semester</label>
+                <input type="number" class="form-control" id="semester" name="semester" min="1" required>
+            </div>
+            <div class="mb-3">
+                <label for="year" class="form-label">Year</label>
+                <input type="number" class="form-control" id="year" name="year" min="2024" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Enroll</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

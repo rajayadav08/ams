@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+{% block content %} 
+<div class="container mt-5">
+    <h2 class="text-center mb-4">View Assessments</h2>
+    <form method="get" class="mb-3 text-center">
+        <label for="course" class="form-label">Filter by Course</label>
+        <select class="form-select w-50 mx-auto" id="course" name="course">
+            <option value="">All Courses</option>
+            {% for enrollment in enrollments %}
+                <option value="{{ enrollment.course.id }}">{{ enrollment.course.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary mt-2">Filter</button>
+    </form>
+    <table class="table table-bordered text-center">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Title</th>
+                <th>Date</th>
+                <th>Max Marks</th>
+                <th>Obtained Marks</th>
+                <th>Weight</th>
+                <th>Student</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for assessment in assessments %}
+            <tr>
+                <td>{{ assessment.enrollment.course.name }}</td>
+                <td>{{ assessment.title }}</td>
+                <td>{{ assessment.date }}</td>
+                <td>{{ assessment.max_marks }}</td>
+                <td>{{ assessment.obtained_marks|default:"N/A" }}</td>
+                <td>{{ assessment.weight }}%</td>
+                <td>{{ assessment.enrollment.student.first_name}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="text-center">
+        <a href="{% url 'export_assessments_pdf' %}" class="btn btn-danger">Export to PDF</a>
+    </div>
+</div>
+{% endblock %}
